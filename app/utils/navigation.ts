@@ -10,12 +10,13 @@ export const sidebarItems: NavigationMenuItem[] = [
   {
     label: '文章管理',
     icon: 'i-lucide-file-text',
-    defaultOpen: true,
+
     children: [{ label: '文章列表', to: '/posts' }],
   },
   {
     label: '分類管理',
     icon: 'i-lucide-folder',
+
     children: [
       { label: '分類列表', to: '/categories' },
       { label: '標籤列表', to: '/tags' },
@@ -24,6 +25,7 @@ export const sidebarItems: NavigationMenuItem[] = [
   {
     label: '使用者',
     icon: 'i-lucide-users',
+
     children: [
       { label: '使用者列表', to: '/users' },
       { label: '角色權限', to: '/roles' },

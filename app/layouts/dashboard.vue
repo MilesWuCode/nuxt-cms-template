@@ -17,6 +17,30 @@ const userMenuItems: DropdownMenuItem[][] = [
   [{ label: '登出', icon: 'i-lucide-log-out', to: '/' }],
 ]
 
+// 側欄群組：只記錄「收起來」的 label，沒記錄到的一律展開
+const groupLabels = sidebarItems.flatMap((item) =>
+  item.children?.length && item.label ? [item.label] : [],
+)
+const collapsedGroups = useLocalStorage<string[]>(
+  'sidebar:collapsed_groups',
+  [],
+  {
+    initOnMounted: true, // 伺服器讀不到 localStorage，掛載後才讀取以避免 hydration 不一致
+    listenToStorageChanges: false, // 不即時同步其他分頁的操作
+  },
+)
+const openGroups = computed<string | string[] | undefined>({
+  get: () =>
+    groupLabels.filter((label) => !collapsedGroups.value.includes(label)),
+  set: (value) => {
+    // 元件型別也可能送出字串，只處理群組開合的陣列
+    if (!Array.isArray(value)) return
+    collapsedGroups.value = groupLabels.filter(
+      (label) => !value.includes(label),
+    )
+  },
+})
+
 // 通知
 const notificationsOpen = ref(false)
 const notificationItems = ref<AppNotification[]>([...notifications])
@@ -50,6 +74,8 @@ const notificationMenu = computed<NavigationMenuItem[]>(() => [
 
       <template #default="{ collapsed }">
         <UNavigationMenu
+          v-model="openGroups"
+          value-key="label"
           :collapsed="collapsed"
           :items="sidebarItems"
           orientation="vertical"
