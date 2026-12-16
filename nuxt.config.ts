@@ -9,11 +9,7 @@ export default defineNuxtConfig({
 
   vite: {
     optimizeDeps: {
-      include: [
-        '@vue/devtools-core',
-        '@vueuse/integrations/useSortable',
-        'zod',
-      ],
+      include: ['@vueuse/integrations/useSortable', 'zod'],
     },
   },
 
